@@ -14,8 +14,12 @@ def write_entry(output_dir: Path) -> None:
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
+def output_dir() -> Path:
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+
+
 def main() -> None:
-    write_entry(Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"))
+    write_entry(output_dir())
 
 
 if __name__ == "__main__":
